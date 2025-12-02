@@ -13,9 +13,22 @@ class GameState {
     public var currentPlayer : Int = 0
     public var roll : Int? = nil
     
+    public var winner : Int {
+        if (player1score >= 100){
+            return 1
+        }
+        else if (player2score >= 100){
+            return 2
+        }
+        
+        return 0
+    }
+    
     
     func start () {
         currentPlayer = 1
+        player1score = 0
+        player2score = 0
         roll = 0
     }
     
@@ -45,7 +58,6 @@ class GameState {
     
     func holdTurn () -> Int{
         
-        
         if (currentPlayer == 0){
             return 0
         }
@@ -58,6 +70,10 @@ class GameState {
         else if (currentPlayer == 2){
             player2score = player2score + roll!
             currentPlayer = 1
+        }
+        
+        if (player1score >= 100 || player2score >= 100){
+            currentPlayer = 0
         }
         
         let score = roll!
